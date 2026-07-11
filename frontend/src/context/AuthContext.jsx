@@ -23,9 +23,11 @@ export const AuthProvider = ({ children }) => {
     setLoading(false);
   }, []);
 
+  const apiUrl = import.meta.env.VITE_APP_API_URL || 'http://localhost:5001';
+
   const login = async (credentials) => {
     try {
-      const response = await fetch('http://localhost:5001/api/auth/login', {
+      const response = await fetch(`${apiUrl}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(credentials),

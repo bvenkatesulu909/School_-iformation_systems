@@ -1,0 +1,16 @@
+# backend/render.yaml
+services:
+  - type: web
+    name: school-information-api
+    env: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn -b 0.0.0.0:$PORT run:app
+    envVars:
+      - key: SECRET_KEY
+        fromValue: # Set in Render dashboard
+      - key: JWT_SECRET_KEY
+        fromValue: # Set in Render dashboard
+      - key: DATABASE_URL
+        fromValue: # Set in Render dashboard (PostgreSQL connection string)
+    autoDeploy: true
